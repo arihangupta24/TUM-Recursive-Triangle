@@ -1,0 +1,42 @@
+plugins {
+    id 'application' apply true
+    id 'java'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+}
+
+sourceCompatibility = 17
+version = '1.0.0'
+compileJava.options.encoding = 'UTF-8'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.openjfx:javafx-base:17.0.9'
+    implementation 'org.openjfx:javafx-graphics:17.0.9'
+    implementation 'org.openjfx:javafx-controls:17.0.9'
+}
+
+javafx {
+    version = "17.0.9"
+    modules = ['javafx.base', 'javafx.graphics', 'javafx.controls']
+}
+
+application {
+    mainModule = "TUMTriangle"
+    mainClass = 'de.tum.cit.fop.TUMTriangle'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src'
+        }
+    }
+    test {
+        java {
+            srcDirs = []
+        }
+    }
+}
