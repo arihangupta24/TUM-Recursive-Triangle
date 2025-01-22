@@ -25,7 +25,7 @@ public class TUMTriangle extends Application {
      */
     public void createTUMTriangle(double x, double y, double sideSize, int depth) {
         if (depth == 0) {
-            // Base case: No triangles to draw
+            // Base case: no triangles to draw
             return;
         }
 
@@ -37,8 +37,8 @@ public class TUMTriangle extends Application {
         // Add the main blue triangle
         triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
 
+        // Handle further depths
         if (depth > 1) {
-            // Calculate the size of the smaller triangles (half the side size)
             double halfSide = sideSize / 2;
 
             // Add the smaller white triangle in the center
@@ -48,7 +48,7 @@ public class TUMTriangle extends Application {
 
             triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
 
-            // Recursively create TUM triangles for the three smaller blue triangles
+            // Recursive calls for the three smaller blue triangles
             // Top triangle
             createTUMTriangle(x + halfSide / 2, y, halfSide, depth - 1);
 
@@ -59,6 +59,7 @@ public class TUMTriangle extends Application {
             createTUMTriangle(x + halfSide, y + (Math.sqrt(3) / 2) * halfSide, halfSide, depth - 1);
         }
     }
+
 
 
 
