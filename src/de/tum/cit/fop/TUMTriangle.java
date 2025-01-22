@@ -37,11 +37,10 @@ public class TUMTriangle extends Application {
         // Add the main blue triangle
         triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
 
-        // Handle further depths
         if (depth > 1) {
             double halfSide = sideSize / 2;
 
-            // Add the smaller white triangle in the center
+            // Add the smaller white triangle in the center of the current blue triangle
             Point whiteP1 = new Point(x + halfSide / 2, y);
             Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
             Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
@@ -57,6 +56,16 @@ public class TUMTriangle extends Application {
 
             // Bottom-right triangle
             createTUMTriangle(x + halfSide, y + (Math.sqrt(3) / 2) * halfSide, halfSide, depth - 1);
+        } else if (depth == 1) {
+            // Add the single white triangle inside the blue triangle
+            double halfSide = sideSize / 2;
+
+            // Points for the white triangle
+            Point whiteP1 = new Point(x + halfSide / 2, y);
+            Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
+            Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
+
+            triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
         }
     }
 
