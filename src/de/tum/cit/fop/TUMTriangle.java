@@ -25,7 +25,7 @@ public class TUMTriangle extends Application {
      */
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
         if (depth == 0) {
-            return; // Base case: Stop recursion
+            return; // Base case: no triangles to draw
         }
 
         // Points of the main blue triangle
@@ -36,28 +36,32 @@ public class TUMTriangle extends Application {
         // Add the main blue triangle
         triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
 
-        if (depth > 1) {
-            // Recursive case: Create smaller white triangles
+        // Depth 1: Draw one white triangle inside the blue triangle
+        if (depth == 1) {
             double halfSide = sideSize / 2;
 
-            // Top white triangle
-            createTUMTriangle(y, x + halfSide / 2, halfSide, depth - 1);
-
-            // Bottom-left white triangle
-            createTUMTriangle(y, x, halfSide, depth - 1);
-
-            // Bottom-right white triangle
-            createTUMTriangle(y, x + halfSide, halfSide, depth - 1);
-        } else {
-            // Depth 1: Draw one white triangle inside the blue triangle
-            double halfSide = sideSize / 2;
+            // White triangle inside the main blue triangle
             Point whiteP1 = new Point(x + halfSide / 2, y);
             Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
             Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
 
             triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
+            return;
         }
+
+        // Recursive case: Create smaller white triangles
+        double halfSide = sideSize / 2;
+
+        // Top white triangle
+        createTUMTriangle(y, x + halfSide / 2, halfSide, depth - 1);
+
+        // Bottom-left white triangle
+        createTUMTriangle(y, x, halfSide, depth - 1);
+
+        // Bottom-right white triangle
+        createTUMTriangle(y, x + halfSide, halfSide, depth - 1);
     }
+
 
 
 
