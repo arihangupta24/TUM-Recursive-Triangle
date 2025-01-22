@@ -25,7 +25,7 @@ public class TUMTriangle extends Application {
      */
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
         if (depth == 0) {
-            return; // Base case: no triangles to draw
+            return; // Base case: no triangles
         }
 
         // Points of the main blue triangle
@@ -36,31 +36,34 @@ public class TUMTriangle extends Application {
         // Add the main blue triangle
         triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
 
-        // Depth 1: Draw one white triangle inside the blue triangle
-        if (depth == 1) {
+        if (depth > 1) {
             double halfSide = sideSize / 2;
 
-            // White triangle inside the main blue triangle
+            // Points for the top white triangle
+            double topX = x + halfSide / 2;
+            double topY = y;
+            createTUMTriangle(topY, topX, halfSide, depth - 1);
+
+            // Points for the bottom-left white triangle
+            double leftX = x;
+            double leftY = y;
+            createTUMTriangle(leftY, leftX, halfSide, depth - 1);
+
+            // Points for the bottom-right white triangle
+            double rightX = x + halfSide;
+            double rightY = y;
+            createTUMTriangle(rightY, rightX, halfSide, depth - 1);
+        } else if (depth == 1) {
+            // Add the single white triangle for depth=1
+            double halfSide = sideSize / 2;
             Point whiteP1 = new Point(x + halfSide / 2, y);
             Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
             Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
 
             triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
-            return;
         }
-
-        // Recursive case: Create smaller white triangles
-        double halfSide = sideSize / 2;
-
-        // Top white triangle
-        createTUMTriangle(y, x + halfSide / 2, halfSide, depth - 1);
-
-        // Bottom-left white triangle
-        createTUMTriangle(y, x, halfSide, depth - 1);
-
-        // Bottom-right white triangle
-        createTUMTriangle(y, x + halfSide, halfSide, depth - 1);
     }
+
 
 
 
