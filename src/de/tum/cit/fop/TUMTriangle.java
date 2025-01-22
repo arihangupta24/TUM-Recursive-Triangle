@@ -33,35 +33,32 @@ public class TUMTriangle extends Application {
         Point p2 = new Point(x + sideSize, y);
         Point p3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * sideSize);
 
-        // Add the blue triangle
+        // Add the main blue triangle
         triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
 
         if (depth > 1) {
-            // Coordinates of smaller white triangles
+            // Recursive case: Create smaller white triangles
             double halfSide = sideSize / 2;
 
             // Top white triangle
-            Point topP1 = new Point(x + halfSide / 2, y);
-            Point topP2 = new Point(x + 3 * halfSide / 2, y);
-            Point topP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
-            triangles.add(new Triangle(topP1, topP2, topP3, PAINT_WHITE));
             createTUMTriangle(y, x + halfSide / 2, halfSide, depth - 1);
 
             // Bottom-left white triangle
-            Point bottomLeftP1 = new Point(x, y);
-            Point bottomLeftP2 = new Point(x + halfSide, y);
-            Point bottomLeftP3 = new Point(x + halfSide / 2, y + (Math.sqrt(3) / 2) * halfSide);
-            triangles.add(new Triangle(bottomLeftP1, bottomLeftP2, bottomLeftP3, PAINT_WHITE));
             createTUMTriangle(y, x, halfSide, depth - 1);
 
             // Bottom-right white triangle
-            Point bottomRightP1 = new Point(x + halfSide, y);
-            Point bottomRightP2 = new Point(x + sideSize, y);
-            Point bottomRightP3 = new Point(x + 3 * halfSide / 2, y + (Math.sqrt(3) / 2) * halfSide);
-            triangles.add(new Triangle(bottomRightP1, bottomRightP2, bottomRightP3, PAINT_WHITE));
             createTUMTriangle(y, x + halfSide, halfSide, depth - 1);
+        } else {
+            // Depth 1: Draw one white triangle inside the blue triangle
+            double halfSide = sideSize / 2;
+            Point whiteP1 = new Point(x + halfSide / 2, y);
+            Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
+            Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
+
+            triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
         }
     }
+
 
 
     @Override
