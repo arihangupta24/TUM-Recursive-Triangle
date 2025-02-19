@@ -3,7 +3,7 @@ package de.tum.cit.fop;
 import javafx.scene.paint.Paint;
 
 /**
- * Representation of a triangle
+ * Representation of a triangleee
  */
 public class Triangle {
 
