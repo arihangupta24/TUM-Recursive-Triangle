@@ -1,7 +1,7 @@
 package de.tum.cit.fop;
 
 /**
- * Representation of a point in a 2d-space
+ * Representation of a point in a 2d-space.
  */
 public class Point {
 
