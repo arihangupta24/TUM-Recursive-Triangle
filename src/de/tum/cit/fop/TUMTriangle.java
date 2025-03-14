@@ -14,68 +14,48 @@ public class TUMTriangle extends Application {
 
     private List<Triangle> triangles = new ArrayList<>();
 
-    /**
-     * Creates the TUM triangle recursively by adding the generated triangles to the triangles
-     * to the triangles attribute in the object.
-     *
-     * @param y        The offset from the y
-     * @param x        The offset from the x
-     * @param sideSize The sideSize of the triangle
-     * @param depth    The recursion depth
-     */
     public void createTUMTriangle(double x, double y, double sideSize, int depth) {
+        if(triangles.isEmpty()){
+            Point p1 = new Point(x, y);
+            Point p2 = new Point(x, y+sideSize);
+            Point p3 = new Point(x +Math.sqrt(3)/2* sideSize, (y + sideSize/2));
+            triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
+        }
         if (depth == 0) {
-            // Base case: no triangles to draw
             return;
         }
 
-        // Points of the main blue triangle
-        Point p1 = new Point(x, y);
-        Point p2 = new Point(x + sideSize, y);
-        Point p3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * sideSize);
 
-        // Add the main blue triangle
-        triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
+        sideSize /= 2;
 
-        if (depth > 1) {
-            double halfSide = sideSize / 2;
 
-            // Add the smaller white triangle in the center of the current blue triangle
-            Point whiteP1 = new Point(x + halfSide / 2, y);
-            Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
-            Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
+        // Calculate points for the white triangles
+        Point p1 = new Point(x,y + sideSize);
+        Point p2 = new Point(x + (Math.sqrt(3)/2)*sideSize, (y + sideSize/2));
+        Point p3 = new Point(x + (Math.sqrt(3)/2)*sideSize, y+ sideSize * 3/2);
+        triangles.add(new Triangle(p1, p2, p3, PAINT_WHITE));
 
-            triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
+        // Calculate side size for the white triangles
 
-            // Recursive calls for the three smaller blue triangles
-            // Top triangle
-            createTUMTriangle(x + halfSide / 2, y, halfSide, depth - 1);
 
-            // Bottom-left triangle
-            createTUMTriangle(x, y + (Math.sqrt(3) / 2) * halfSide, halfSide, depth - 1);
+        // Top white triangle
+        createTUMTriangle(y, x, sideSize, depth - 1);
 
-            // Bottom-right triangle
-            createTUMTriangle(x + halfSide, y + (Math.sqrt(3) / 2) * halfSide, halfSide, depth - 1);
-        } else if (depth == 1) {
-            // Add the single white triangle inside the blue triangle
-            double halfSide = sideSize / 2;
+        // Bottom-left white triangle
+        createTUMTriangle(y+sideSize, x, sideSize, depth - 1);
 
-            // Points for the white triangle
-            Point whiteP1 = new Point(x + halfSide / 2, y);
-            Point whiteP2 = new Point(x + 3 * halfSide / 2, y);
-            Point whiteP3 = new Point(x + sideSize / 2, y + (Math.sqrt(3) / 2) * halfSide);
+        // Bottom-right white triangle
+        createTUMTriangle((y + sideSize/2),x + (Math.sqrt(3)/2)*sideSize, sideSize, depth - 1);
 
-            triangles.add(new Triangle(whiteP1, whiteP2, whiteP3, PAINT_WHITE));
-        }
     }
+
+
 
 
 
 
     @Override
     public void start(Stage stage) {
-        this.triangles = new ArrayList<>();
-
         SimplePad simplePad = new SimplePad(400 * Math.sqrt(3) / 2, 400);
         stage.setTitle("TUM triangle");
         stage.setScene(simplePad);
@@ -87,5 +67,18 @@ public class TUMTriangle extends Application {
         for (Triangle triangle : triangles) {
             simplePad.drawTriangle(triangle);
         }
+
+
+
+
     }
 }
+
+
+/*
+Point p1 = new Point(0,0);
+Point p2 = new Point(0,400);
+Point p3 = new Point(400 * Math.sqrt(3) / 2, 400/2);
+Triangle tri = new Triangle(p1,p2,p3,PAINT_BLUE);
+
+        simplePad.drawTriangle(tri);*/
