@@ -15,37 +15,34 @@ public class TUMTriangle extends Application {
     private List<Triangle> triangles = new ArrayList<>();
 
     public void createTUMTriangle(double y, double x, double sideSize, int depth) {
-        if(triangles.isEmpty()){
-            Point p1 = new Point(x, y);
-            Point p2 = new Point(x, y+sideSize);
-            Point p3 = new Point(x +Math.sqrt(3)/2* sideSize, (y + sideSize/2));
-            triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
-        }
-        if (depth == 0) {
-            return;
-        }
+
+            if (triangles.isEmpty()) {
+                Point p1 = new Point(x, y);
+                Point p2 = new Point(x, y + sideSize);
+                Point p3 = new Point(x + Math.sqrt(3) / 2 * sideSize, (y + sideSize / 2));
+                triangles.add(new Triangle(p1, p2, p3, PAINT_BLUE));
+            }
+
+            if(depth == 0){
+                return;
+            }
 
 
         sideSize /= 2;
 
-
-        // Calculate points for the white triangles
-        Point p1 = new Point(x,y + sideSize);
-        Point p2 = new Point(x + (Math.sqrt(3)/2)*sideSize, (y + sideSize/2));
-        Point p3 = new Point(x + (Math.sqrt(3)/2)*sideSize, y+ sideSize * 3/2);
-        triangles.add(new Triangle(p1, p2, p3, PAINT_WHITE));
-
-        // Calculate side size for the white triangles
+        Point p4 = new Point( x,y + sideSize);
+        Point p5 = new Point(x +Math.sqrt(3)/2* sideSize,(y + sideSize/2));
+        Point p6 = new Point(x +Math.sqrt(3)/2* sideSize,y + 3*sideSize/2);
+        triangles.add(new Triangle(p4, p5, p6, PAINT_WHITE));
 
 
-        // Top white triangle
-        createTUMTriangle(y, x, sideSize, depth - 1);
+        createTUMTriangle(y,x,sideSize, depth-1);
 
-        // Bottom-left white triangle
-        createTUMTriangle(y+sideSize, x, sideSize, depth - 1);
+        createTUMTriangle(y + sideSize,x,sideSize, depth-1);
 
-        // Bottom-right white triangle
-        createTUMTriangle((y + sideSize/2),x + (Math.sqrt(3)/2)*sideSize, sideSize, depth - 1);
+        createTUMTriangle((y + sideSize/2),x +Math.sqrt(3)/2* sideSize,sideSize, depth-1);
+
+
     }
 
 
