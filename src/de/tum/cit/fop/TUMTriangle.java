@@ -14,7 +14,7 @@ public class TUMTriangle extends Application {
 
     private List<Triangle> triangles = new ArrayList<>();
 
-    public void createTUMTriangle(double x, double y, double sideSize, int depth) {
+    public void createTUMTriangle(double y, double x, double sideSize, int depth) {
         if(triangles.isEmpty()){
             Point p1 = new Point(x, y);
             Point p2 = new Point(x, y+sideSize);
@@ -46,7 +46,6 @@ public class TUMTriangle extends Application {
 
         // Bottom-right white triangle
         createTUMTriangle((y + sideSize/2),x + (Math.sqrt(3)/2)*sideSize, sideSize, depth - 1);
-
     }
 
 
@@ -62,7 +61,7 @@ public class TUMTriangle extends Application {
         stage.setResizable(false);
         stage.show();
 
-        createTUMTriangle(0, 0, 400, 4);
+        createTUMTriangle(0, 0, 400, 7);
 
         for (Triangle triangle : triangles) {
             simplePad.drawTriangle(triangle);
